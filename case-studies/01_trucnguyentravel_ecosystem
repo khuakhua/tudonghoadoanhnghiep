@@ -1,1 +1,320 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trúc Nguyên Travel — Chinh Phục Thế Giới Theo Thiết Kế Của Bạn</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --accent: #d97706;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
 
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* Header */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand { font-weight: 800; font-size: 18px; color: var(--primary-dark); }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-weight: 500; font-size: 14px; }
+    .nav-links a:hover { color: var(--primary); }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      border: none;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-accent { background: var(--accent); color: #fff; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0f766e 0%, #134e4a 100%);
+      color: #fff;
+      padding: 72px 0;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+    .hero h1 { font-size: clamp(28px, 4.5vw, 46px); line-height: 1.2; margin-bottom: 16px; max-width: 820px; }
+    .hero p { font-size: 17px; opacity: 0.92; max-width: 720px; margin-bottom: 28px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    /* Sections */
+    section { padding: 60px 0; }
+    .section-title { font-size: 28px; margin-bottom: 10px; color: var(--text); }
+    .section-sub { color: var(--muted); margin-bottom: 28px; max-width: 720px; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .card h3 { font-size: 18px; margin-bottom: 10px; color: var(--primary-dark); }
+    .card p { font-size: 14px; color: var(--muted); }
+
+    /* Service Table */
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow-x: auto;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 680px; }
+    th, td { padding: 14px 18px; text-align: left; border-bottom: 1px solid var(--border); font-size: 14px; }
+    th { background: #f1f5f9; color: var(--primary-dark); font-weight: 700; }
+    tr:last-child td { border-bottom: none; }
+    .pill {
+      display: inline-block;
+      background: #ecfdf5;
+      color: var(--primary-dark);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* Case Study Box */
+    .case-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--accent);
+      border-radius: 12px;
+      padding: 28px;
+    }
+    .case-meta { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; font-size: 13px; color: var(--muted); }
+    .case-list { margin-top: 14px; padding-left: 20px; color: var(--text); }
+    .case-list li { margin-bottom: 8px; font-size: 15px; }
+
+    /* Contact Form */
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-bottom: 14px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+    textarea { min-height: 100px; margin-bottom: 14px; }
+    .notice { margin-top: 12px; font-size: 14px; font-weight: 600; color: var(--primary-dark); }
+
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 36px 0;
+      font-size: 14px;
+    }
+    footer strong { color: #fff; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">TRÚC NGUYÊN <span>TRAVEL</span></div>
+      <nav class="nav-links">
+        <a href="#dich-vu">Tổng quan</a>
+        <a href="#bang-dich-vu">Bảng dịch vụ</a>
+        <a href="#case-study">Case Study</a>
+        <a href="#lien-he" class="btn btn-primary">Đặt lịch tư vấn</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-badge">CÔNG TY TNHH THƯƠNG MẠI DU LỊCH QUỐC TẾ TRÚC NGUYÊN</div>
+      <h1>Chinh phục thế giới theo thiết kế của bạn</h1>
+      <p>
+        Giải pháp thiết kế hành trình du lịch quốc tế, vé máy bay, visa, lưu trú và điều phối vận hành
+        chuyên biệt cho khách hàng cá nhân, gia đình và doanh nghiệp tại Biên Hòa – Đồng Nai và thị trường quốc tế.
+      </p>
+      <div class="hero-actions">
+        <a href="#bang-dich-vu" class="btn btn-accent">Xem bảng dịch vụ</a>
+        <a href="#lien-he" class="btn btn-primary">Gửi yêu cầu hành trình</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="dich-vu">
+    <div class="container">
+      <h2 class="section-title">Trụ cột hoạt động</h2>
+      <p class="section-sub">Linh hoạt theo lịch trình, ngân sách và mục tiêu di chuyển của từng khách hàng.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Hành trình & Tour thiết kế riêng</h3>
+          <p>Xây dựng lịch trình cá nhân hóa, gia đình và đoàn doanh nghiệp với điểm dừng chân, lưu trú và trải nghiệm tối ưu.</p>
+        </div>
+        <div class="card">
+          <h3>Vé máy bay, Visa & Lưu trú</h3>
+          <p>Hỗ trợ phương án bay, hồ sơ thị thực quốc tế và đặt phòng/lưu trú phù hợp với từng chặng di chuyển.</p>
+        </div>
+        <div class="card">
+          <h3>Vận hành & Kết nối B2B</h3>
+          <p>Đồng hành cùng đối tác doanh nghiệp, sự kiện và các chương trình kết nối giao thương, công tác quốc tế.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="bang-dich-vu">
+    <div class="container">
+      <h2 class="section-title">Bảng Dịch Vụ Chi Tiết</h2>
+      <p class="section-sub">Thông tin dịch vụ minh bạch, tư vấn theo nhu cầu thực tế và cập nhật lịch trình rõ ràng.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Nhóm dịch vụ</th>
+              <th>Hạng mục cung cấp</th>
+              <th>Đối tượng phù hợp</th>
+              <th>Hình thức tư vấn</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Tour & Hành trình</strong></td>
+              <td>Thiết kế lịch trình du lịch cá nhân, gia đình, đoàn riêng (trong nước & quốc tế)</td>
+              <td>Khách lẻ, gia đình, nhóm bạn, đoàn doanh nghiệp</td>
+              <td><span class="pill">Thiết kế theo yêu cầu</span></td>
+            </tr>
+            <tr>
+              <td><strong>Vé máy bay</strong></td>
+              <td>Tìm chặng bay phù hợp, hỗ trợ đổi lịch/thông tin hành trình theo quy định hãng</td>
+              <td>Khách công tác, du lịch, thăm thân, du học</td>
+              <td><span class="pill">Báo giá theo chặng</span></td>
+            </tr>
+            <tr>
+              <td><strong>Hồ sơ Visa</strong></td>
+              <td>Tư vấn checklist hồ sơ, định hướng lịch trình nộp thị thực quốc tế</td>
+              <td>Khách đi du lịch, công tác, thăm thân nước ngoài</td>
+              <td><span class="pill">Tư vấn từng hồ sơ</span></td>
+            </tr>
+            <tr>
+              <td><strong>Lưu trú</strong></td>
+              <td>Đặt khách sạn, resort, căn hộ/phòng lưu trú gần trục giao thông thuận tiện</td>
+              <td>Khách nghỉ dưỡng, công tác, lưu trú dài/ngắn ngày</td>
+              <td><span class="pill">Theo đêm & hạng phòng</span></td>
+            </tr>
+            <tr>
+              <td><strong>Vận hành & B2B</strong></td>
+              <td>Điều phối đoàn, sự kiện, phòng họp/không gian sự kiện & kết nối đối tác</td>
+              <td>Doanh nghiệp, hiệp hội, đơn vị tổ chức sự kiện</td>
+              <td><span class="pill">Hợp đồng / Gói riêng</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="case-study">
+    <div class="container">
+      <h2 class="section-title">Case Study: Chuẩn hóa & Tự động hóa Hệ sinh thái Trúc Nguyên</h2>
+      <p class="section-sub">Trang HTML độc lập giúp hiển thị trực tiếp trên GitHub Pages và tránh lỗi 404 khi chia sẻ liên kết.</p>
+      <div class="case-box">
+        <div class="case-meta">
+          <span><strong>Đơn vị:</strong> Công ty TNHH Thương mại Du lịch Quốc tế Trúc Nguyên</span>
+          <span><strong>Trụ sở:</strong> 227 Phan Đình Phùng, P. Trấn Biên, TP. Biên Hòa, Đồng Nai</span>
+          <span><strong>Hotline:</strong> 0911 972 727 / 0911 092 727</span>
+        </div>
+        <h3>Mục tiêu & Cấu trúc vận hành</h3>
+        <ul class="case-list">
+          <li><strong>Chuẩn hóa trải nghiệm khách hàng:</strong> Phản hồi rõ ràng, minh bạch thông tin hành trình, chi phí và tiến độ hồ sơ, không thúc ép hay chèo kéo.</li>
+          <li><strong>Số hóa & tự động hóa quy trình:</strong> Kết nối biểu mẫu tiếp nhận nhu cầu, bảng dữ liệu quản lý và luồng thông báo để xử lý nhanh gọn.</li>
+          <li><strong>Mở rộng trang con chuyên biệt:</strong> Mỗi dịch vụ hoặc dự án đều có landing page riêng biệt trên GitHub Pages để chia sẻ nhanh cho khách hàng và đối tác.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="lien-he">
+    <div class="container">
+      <h2 class="section-title">Gửi yêu cầu thiết kế hành trình</h2>
+      <p class="section-sub">Điền thông tin sơ bộ để đội ngũ Trúc Nguyên Travel liên hệ tư vấn phương án phù hợp.</p>
+      <div class="card">
+        <form id="inquiryForm">
+          <div class="form-grid">
+            <input type="text" id="custName" placeholder="Họ và tên của bạn *" required />
+            <input type="text" id="custPhone" placeholder="Số điện thoại / LINE / Zalo *" required />
+            <select id="custService" required>
+              <option value="">Chọn dịch vụ quan tâm *</option>
+              <option value="Tour & Hành trình thiết kế riêng">Tour & Hành trình thiết kế riêng</option>
+              <option value="Vé máy bay">Vé máy bay</option>
+              <option value="Hồ sơ Visa">Hồ sơ Visa</option>
+              <option value="Lưu trú">Lưu trú</option>
+              <option value="Vận hành & B2B">Vận hành & B2B</option>
+            </select>
+          </div>
+          <textarea id="custNote" placeholder="Điểm đến, thời gian dự kiến, số lượng khách, mong muốn đặc biệt..."></textarea>
+          <button type="submit" class="btn btn-primary">Gửi yêu cầu tư vấn</button>
+          <div id="formStatus" class="notice"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p><strong>CÔNG TY TNHH THƯƠNG MẠI DU LỊCH QUỐC TẾ TRÚC NGUYÊN</strong></p>
+      <p>Địa chỉ: 227 Phan Đình Phùng, Phường Trấn Biên, TP. Biên Hòa, Đồng Nai • Email: Truclt121284@gmail.com</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("inquiryForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("custName").value.trim();
+      const service = document.getElementById("custService").value;
+      document.getElementById("formStatus").textContent =
+        `Đã ghi nhận yêu cầu của ${name} cho dịch vụ "${service}". Vui lòng liên hệ hotline 0911 972 727 hoặc 0911 092 727 nếu cần hỗ trợ gấp.`;
+      this.reset();
+    });
+  </script>
+</body>
+</html>
